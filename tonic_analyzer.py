@@ -1160,6 +1160,7 @@ def run_gui():
         label.configure(text="Готово.")
         clear()
         log(rep)
+        copy_all()
         btn.configure(state="normal")
 
     def fail(msg):
@@ -1190,28 +1191,15 @@ def run_gui():
                     font=("Consolas", 13, "bold"), command=on_click, height=2)
     btn.pack(fill="x", padx=10, pady=(10, 2))
 
-    def copy_sel():
-        try:
-            txt = out.get("sel.first", "sel.last")
-        except Exception:
-            return
+    def copy_all():
+        txt = out.get("1.0", "end").strip()
         if txt:
             root.clipboard_clear()
             root.clipboard_append(txt)
             label.configure(text="Скопировано.")
 
-    rmenu = tk.Menu(root, tearoff=0)
-    rmenu.add_command(label="Копировать", command=copy_sel)
-
-    def rmenu_show(e):
-        try:
-            out.get("sel.first", "sel.last")
-        except Exception:
-            return "break"
-        rmenu.tk_popup(e.x_root, e.y_root)
-        return "break"
-
-    out.bind("<Button-3>", rmenu_show)
+    tk.Button(root, text="КОПИРОВАТЬ", font=("Consolas", 11),
+              command=copy_all).pack(fill="x", padx=10, pady=(0, 2))
 
     label.pack(pady=2)
     out.pack(fill="both", expand=True, padx=10, pady=(2, 10))

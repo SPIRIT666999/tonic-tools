@@ -1203,7 +1203,7 @@ def run_gui():
             label.configure(text="Сначала выдели текст мышкой.")
 
     tk.Button(root, text="КОПИРОВАТЬ", font=("Consolas", 11),
-              command=copy_all).pack(fill="x", padx=10, pady=(0, 2))
+              command=copy_sel).pack(fill="x", padx=10, pady=(0, 2))
 
     label.pack(pady=2)
     out.pack(fill="both", expand=True, padx=10, pady=(2, 10))

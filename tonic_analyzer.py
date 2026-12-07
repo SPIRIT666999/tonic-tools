@@ -1132,10 +1132,8 @@ def run_gui():
     state = {"running": False}
 
     out = scrolledtext.ScrolledText(root, font=("Consolas", 11), state="disabled")
-    out.pack(fill="both", expand=True, padx=10, pady=10)
 
     label = tk.Label(root, text="", font=("Consolas", 12, "bold"))
-    label.pack(pady=2)
 
     def log(msg):
         out.configure(state="normal")
@@ -1190,7 +1188,9 @@ def run_gui():
 
     btn = tk.Button(root, text="ВЫБРАТЬ ФАЙЛ И АНАЛИЗИРОВАТЬ",
                     font=("Consolas", 13, "bold"), command=on_click, height=2)
-    btn.pack(fill="x", padx=10, pady=(0, 10))
+    btn.pack(fill="x", padx=10, pady=(10, 2))
+    label.pack(pady=2)
+    out.pack(fill="both", expand=True, padx=10, pady=(2, 10))
     log("Выбери файл (WAV, FLAC, MP3, M4A, OGG, AIFF) и нажми кнопку.")
     log("Результат: тоника в Гц с точностью до третьего знака после запятой.")
     log("Если в треке модуляции - будут цифры по участкам с границами времени.")

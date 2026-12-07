@@ -1189,6 +1189,30 @@ def run_gui():
     btn = tk.Button(root, text="ВЫБРАТЬ ФАЙЛ И АНАЛИЗИРОВАТЬ",
                     font=("Consolas", 13, "bold"), command=on_click, height=2)
     btn.pack(fill="x", padx=10, pady=(10, 2))
+
+    def copy_sel():
+        try:
+            txt = out.get("sel.first", "sel.last")
+        except Exception:
+            return
+        if txt:
+            root.clipboard_clear()
+            root.clipboard_append(txt)
+            label.configure(text="Скопировано.")
+
+    rmenu = tk.Menu(root, tearoff=0)
+    rmenu.add_command(label="Копировать", command=copy_sel)
+
+    def rmenu_show(e):
+        try:
+            out.get("sel.first", "sel.last")
+        except Exception:
+            return "break"
+        rmenu.tk_popup(e.x_root, e.y_root)
+        return "break"
+
+    out.bind("<Button-3>", rmenu_show)
+
     label.pack(pady=2)
     out.pack(fill="both", expand=True, padx=10, pady=(2, 10))
     log("Выбери файл (WAV, FLAC, MP3, M4A, OGG, AIFF) и нажми кнопку.")
